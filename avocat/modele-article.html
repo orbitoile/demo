@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{TITRE_ONGLET}}</title>
+<meta name="description" content="{{RESUME}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{{TITRE_ONGLET}}">
+<meta property="og:description" content="{{RESUME}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{IMAGE_PARTAGE}}">
+<meta name="theme-color" content="#123c33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<aside class="demo-bandeau" aria-label="Site de démonstration"><span><b>Site de démonstration Orbitoile.</b> Étienne Varenne est un avocat fictif.</span><a href="https://orbitoile.fr/">Je veux un site comme celui-ci</a></aside>
+<header class="entete"><div class="cadre">
+  <a class="logo" href="../"><b>Varenne</b><span>Avocat à Lyon</span></a>
+  <nav class="nav" aria-label="Rubriques"><a href="../#situations">Votre situation</a><a href="../#honoraires">Honoraires</a><a href="../articles.html">Articles</a></nav>
+  <a class="btn btn-plein" href="../#contact">Prendre rendez-vous</a>
+  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Rubriques, téléphone"><a href="../#situations">Votre situation</a><a href="../#honoraires">Honoraires</a><a href="../articles.html">Articles</a><a href="../#contact">Prendre rendez-vous</a></nav></details>
+</div></header>
+<main id="contenu">
+<article class="cadre lecture">
+<header class="tete-article"><p class="fil"><a href="../articles.html">Tous les articles</a></p><h1>{{TITRE}}</h1>
+<p class="signature">Par Étienne Varenne · <time datetime="{{DATE}}">{{DATE_FR}}</time> · {{MINUTES}} de lecture</p></header>
+{{PHOTO}}
+<div class="corps">
+{{CORPS}}
+<aside class="appel"><p>Cet article donne des repères généraux. Votre dossier mérite une réponse à lui.</p><a class="btn btn-plein" href="../#contact">Demander un rendez-vous</a></aside>
+</div></article>
+<section class="cadre autres"{{AUTRES_CACHE}}><h2>À lire aussi</h2><div class="liste-articles petite">{{AUTRES}}</div></section>
+</main>
+<footer class="pied"><div class="cadre">
+  <div><a class="logo" href="../"><b>Varenne</b><span>Avocat à Lyon</span></a><p>Droit de la famille, droit du travail et litiges du quotidien. Je reçois au cabinet ou en visio.</p></div>
+  <address>18 rue Exemple, 69002 Lyon<br><a href="tel:+33465715201">04 65 71 52 01</a><br><a href="mailto:cabinet@varenne-avocat.example">cabinet@varenne-avocat.example</a></address>
+  <ul><li><a href="../articles.html">Articles</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="https://orbitoile.fr">Site créé par Orbitoile</a></li></ul>
+</div></footer>
+<script src="../site.js" defer></script>
+</body>
+</html>

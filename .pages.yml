@@ -1,0 +1,91 @@
+# Réglage de l'éditeur (Pages CMS). Le client ne voit que ce qui est décrit ici.
+media:
+  - name: photos-avocat
+    label: Photos du cabinet d'avocat
+    input: contenu/avocat/photos
+    output: /avocat/articles/photos
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 20MB
+    rename: random
+  - name: photos-osteopathe
+    label: Photos de l'ostéopathe
+    input: contenu/osteopathe/photos
+    output: /osteopathe/articles/photos
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 20MB
+    rename: random
+components:
+  titre:
+    type: string
+    label: Titre de l'article
+    required: true
+    options: {maxlength: 110}
+  date:
+    type: date
+    label: Date de publication
+    description: Avec une date future, l'article paraît tout seul ce jour-là, le matin.
+    required: true
+  resume:
+    type: text
+    label: Résumé (facultatif)
+    description: Une ou deux phrases, affichées sous le titre dans la liste et dans Google. Si vous laissez vide, le début de l'article est repris.
+    options: {maxlength: 240}
+  photo_description:
+    type: string
+    label: Que voit-on sur la photo ? (facultatif)
+    description: Quelques mots, lus aux personnes aveugles et par Google.
+  visible:
+    type: boolean
+    label: Visible sur le site
+    description: Décochez pour garder un brouillon ou retirer un article sans l'effacer.
+    default: true
+content:
+  - name: avocat
+    label: Articles de l'avocat
+    icon: News01
+    type: collection
+    path: contenu/avocat/articles
+    filename: '{primary}.md'
+    subfolders: false
+    create: {label: Écrire un article}
+    operations: {rename: false}
+    site: {path: '/avocat/articles/{basename}.html'}
+    view:
+      primary: titre
+      fields: [titre, date, visible]
+      sort: [date]
+      default: {sort: date, order: desc}
+    fields:
+      - {name: titre, component: titre}
+      - {name: date, component: date}
+      - {name: photo, type: image, label: Photo principale (facultatif), options: {media: photos-avocat}}
+      - {name: photo_description, component: photo_description}
+      - {name: body, type: rich-text, label: Texte de l'article, required: true, options: {media: photos-avocat, switcher: false}}
+      - {name: resume, component: resume}
+      - {name: visible, component: visible}
+  - name: osteopathe
+    label: Articles de l'ostéopathe
+    icon: News01
+    type: collection
+    path: contenu/osteopathe/articles
+    filename: '{primary}.md'
+    subfolders: false
+    create: {label: Écrire un article}
+    operations: {rename: false}
+    site: {path: '/osteopathe/articles/{basename}.html'}
+    view:
+      primary: titre
+      fields: [titre, date, visible]
+      sort: [date]
+      default: {sort: date, order: desc}
+    fields:
+      - {name: titre, component: titre}
+      - {name: date, component: date}
+      - {name: photo, type: image, label: Photo principale (facultatif), options: {media: photos-osteopathe}}
+      - {name: photo_description, component: photo_description}
+      - {name: body, type: rich-text, label: Texte de l'article, required: true, options: {media: photos-osteopathe, switcher: false}}
+      - {name: resume, component: resume}
+      - {name: visible, component: visible}
+settings:
+  site: {url: 'https://demo.orbitoile.fr'}
+  commit: {identity: user}

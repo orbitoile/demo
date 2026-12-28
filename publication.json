@@ -1,0 +1,40 @@
+{
+  "sites": [
+    {
+      "nom": "Varenne Avocat",
+      "site": "avocat",
+      "url": "https://demo.orbitoile.fr/avocat/",
+      "articles": "contenu/avocat/articles",
+      "photos": "contenu/avocat/photos",
+      "image_partage": "https://demo.orbitoile.fr/avocat/og.jpg",
+      "auteur": {
+        "@type": "Person",
+        "name": "Étienne Varenne",
+        "jobTitle": "Avocat"
+      },
+      "editeur": {
+        "@type": "LegalService",
+        "name": "Varenne Avocat",
+        "url": "https://demo.orbitoile.fr/avocat/"
+      }
+    },
+    {
+      "nom": "Claire Vasseur",
+      "site": "osteopathe",
+      "url": "https://demo.orbitoile.fr/osteopathe/",
+      "articles": "contenu/osteopathe/articles",
+      "photos": "contenu/osteopathe/photos",
+      "image_partage": "https://demo.orbitoile.fr/osteopathe/og.jpg",
+      "auteur": {
+        "@type": "Person",
+        "name": "Claire Vasseur",
+        "jobTitle": "Ostéopathe"
+      },
+      "editeur": {
+        "@type": "HealthAndBeautyBusiness",
+        "name": "Claire Vasseur, ostéopathe",
+        "url": "https://demo.orbitoile.fr/osteopathe/"
+      }
+    }
+  ]
+}

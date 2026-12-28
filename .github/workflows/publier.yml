@@ -1,0 +1,44 @@
+name: Publier le site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"   # chaque matin, pour les articles programmés
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  issues: write
+concurrency:
+  group: publication
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.envoi.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: _outils/requirements.txt
+      - run: pip install -q -r _outils/requirements.txt
+      - name: Fabriquer le site
+        run: python _outils/publier.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: envoi
+        uses: actions/deploy-pages@v5
+      - name: Prévenir en cas de problème
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Publication bloquée le $(date +%d/%m/%Y)" \
+            --body "Le site en ligne n'a pas changé. Détail : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
