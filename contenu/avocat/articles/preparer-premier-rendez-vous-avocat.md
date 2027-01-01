@@ -1,8 +1,8 @@
 ---
 titre: Comment préparer son premier rendez-vous avec un avocat
 date: 2026-12-14
-photo: /avocat/articles/photos/premier-rendez-vous.jpg
-photo_description: Un client prend des notes pendant un rendez-vous
+photo: /avocat/articles/photos/rendez-vous-cliente.jpg
+photo_description: Une cliente écrit sur un document pendant un rendez-vous
 resume: Trois quarts d’heure passent vite. Voici ce que je vous conseille d’apporter et d’écrire avant de venir, pour repartir avec une vraie réponse.
 visible: true
 ---
